@@ -1,0 +1,26 @@
+@'
+# Python environments
+venv/
+.venv/
+**/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+
+# Training outputs and checkpoints
+checkpoints/
+runs/
+logs/
+
+# Secrets
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+'@ | Set-Content .gitignore
