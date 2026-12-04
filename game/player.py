@@ -9,7 +9,7 @@ class Player:
         self.health=100
         
         self.radius=18
-        self.speed=220
+        self.speed=220 ###220 pizels per frame
         self.velocity=pygame.Vector2(0,0)
         self.alive=True
         
@@ -53,17 +53,18 @@ class Player:
         if self.health==0:
             self.alive=False
 
-def draw(self, screen):
-        if self.team=="blue":
-            color=(0,100,255)
-        else:
-            color=(255,50,50)
-        pygame.draw.circle(screen,color,self.position,self.radius) ###player
-        
-        direction=pygame.Vector2(math.cos(self.angle),math.sin(self.angle)) 
-        start_position=self.position
-        distance=self.radius+25
-        end_position=start_position + direction*distance
-        grey=(128,128,128)
-        pygame.draw.line(screen,grey,start_position,end_position,3) ###(screen, color, start, end, width)
-        
+    def draw(self, screen):
+            if self.team=="blue":
+                color=(0,100,255)
+            else:
+                color=(255,50,50)
+            pygame.draw.circle(screen,color,self.position,self.radius) ###player
+            
+            direction=pygame.Vector2(math.cos(self.angle),math.sin(self.angle)) 
+            start_position=self.position
+            distance=self.radius+25
+            end_position=start_position + direction*distance
+            grey=(128,128,128)
+            pygame.draw.line(screen,grey,start_position,end_position,3) ###(screen, color, start, end, width)
+            
+            
