@@ -1,0 +1,20 @@
+
+# Game development
+pygame>=2.6.0
+
+# Numerical computing and data handling
+numpy>=2.0.0
+pandas>=2.2.0
+
+# Reinforcement learning environment
+gymnasium>=1.0.0
+pettingzoo>=1.24.0
+supersuit>=3.9.0
+
+# Machine learning and analysis
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+
+# Training visualization
+tensorboard>=2.17.0
+streamlit>=1.38.0
