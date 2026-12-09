@@ -5,30 +5,30 @@ class Arena:
         self.width=1200
         self.height=800
         self.background_color=(25,28,35) ###dark background
-        self.walls = [
-        # Upper maze
-        pygame.Rect(300, 120, 250, 28),
-        pygame.Rect(650, 130, 250, 28),
         
+        self.walls = [
+            # Upper-left angled wall
+            [(300, 170), (470, 130), (480, 160), (310, 200)],
 
-        # Left corridors
-        pygame.Rect(180, 280, 220, 28),
-        pygame.Rect(180, 308, 28, 120),
-        pygame.Rect(180, 428, 220, 28),
+            # Left-side angled wall
+            [(150, 300), (320, 260), (332, 290), (162, 330)],
 
-        # Right corridors
-        pygame.Rect(800, 280, 220, 28),
-        pygame.Rect(992, 308, 28, 120),
-        pygame.Rect(800, 428, 220, 28),
+            # Upper-centre wall
+            [(430, 270), (510, 245), (520, 275), (440, 300)],
 
-        # Central upper obstacles
-        pygame.Rect(450, 220, 120, 28),
-        pygame.Rect(630, 220, 120, 28),
+            # Lower-centre wall
+            [(400, 520), (480, 490), (490, 520), (410, 550)],
 
-        # Central lower obstacles
-        pygame.Rect(450, 550, 120, 28),
-        pygame.Rect(630, 550, 120, 28),
+            # Lower-left angled wall
+            [(300, 630), (470, 670), (480, 640), (310, 600)],
         ]
+
+        # Mirror the walls to create symmetry
+        self.walls += [
+            [(1200 - x, 800 - y) for x, y in wall]
+            for wall in self.walls
+]
+
         self.blue_spawn = pygame.Rect(60, 60, 160, 130)
         self.red_spawn = pygame.Rect(980, 610, 160, 130)
 
@@ -52,7 +52,10 @@ class Arena:
         #capture points
         pygame.draw.rect(screen,(170,145,35),self.capture_point)
         
-        wall_color=(75,82,96) 
+        
+        wall_color = (75, 85, 105)
+
         for wall in self.walls:
-            pygame.draw.rect(screen,wall_color,wall)
+            pygame.draw.polygon(screen, wall_color, wall)
+
         
