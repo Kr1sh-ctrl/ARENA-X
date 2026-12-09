@@ -7,7 +7,7 @@ screen=pygame.display.set_mode((1200,800))
 pygame.display.set_caption("ARENA-X")
 
 arena = Arena()
-player = Player(200,200,"blue",1)
+player = Player(*arena.blue_spawn.center, "blue", 1)
 clock = pygame.time.Clock()
 
 running =True
