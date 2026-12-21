@@ -173,7 +173,7 @@ Install the CUDA-enabled PyTorch build separately using the official PyTorch ins
 - [x] Player aiming
 - [x] Projectile creation and movement
 - [x] Initial geometric arena design
-- [ ] Wall and boundary collision
+- [x] Wall and boundary collision
 - [ ] Damage and elimination integration
 - [ ] Complete 2v2 match loop
 
